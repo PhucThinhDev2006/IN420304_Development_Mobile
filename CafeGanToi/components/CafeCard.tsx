@@ -1,10 +1,12 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { StyleProp, ViewProps } from "react-native";
 import type { Cafe } from '../types';
 
 interface CafeCardProps {
     cafe: Cafe;
     liked: boolean;
     onToggleLike: () => void;
+    style?: StyleProp<ViewProps>;
 }
 
 export default function CafeCard({ cafe, liked, onToggleLike }: CafeCardProps) {
