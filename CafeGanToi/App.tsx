@@ -1,15 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, Text, ScrollView, View, useWindowDimensions } from "react-native";
 import CafeCard from "./components/CafeCard";
-import type { Cafe } from './types';
+import { CAFES } from './data/cafes';
 import { colors, radius, space } from './theme';
-
-const CAFES: Cafe[] = [
-  { id: '1', name: 'Hoa Sen Coffee', address: '12 Đường Sen', rating: 4.6 },
-  { id: '2', name: 'Góc Phố', address: '34 Đường Phố', rating: 4.2 },
-  { id: '3', name: 'Mộc Cà Phê', address: '5 Hẻm Mộc', rating: 4.8 },
-  { id: '4', name: 'Nắng Sớm', address: '78 Đường Nắng', rating: 4.4 },
-];
 
 export default function App() {
   const [likedIds, setLikedIds] = useState<string[]>([]);

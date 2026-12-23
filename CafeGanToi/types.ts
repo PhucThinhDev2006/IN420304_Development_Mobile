@@ -3,4 +3,11 @@ export interface Cafe {
     name: string;
     address: string;
     rating: number;
+    price: string;
+    tags: string[];
+    lat: number;
+    lng: number;
+    desc: string;
+
+    ratingCounts: number[];
 }
