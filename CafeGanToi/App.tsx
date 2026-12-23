@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, Text, ScrollView } from "react-native";
 import CafeCard from "./components/CafeCard";
 import type { Cafe } from './types';
@@ -9,6 +10,12 @@ const CAFES: Cafe[] = [
 ];
 
 export default function App() {
+  const [likedIds, setLikedIds] = useState<string[]>([]);
+
+  function toggleLike(id: string) {
+    setLikedIds
+  }
+
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.title}>Cà phê gần tôi</Text>
