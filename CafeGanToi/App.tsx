@@ -1,27 +1,28 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, ScrollView } from "react-native";
 
 export default function App() {
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <Text style={styles.title}>Cà phê gần tôi</Text>
       <Text style={styles.sub}>Xin chào ReactNative!</Text>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexGrow: 1,
+    padding: 20,
+    paddingTop: 64,
     backgroundColor: '#f5f5f7',
   },
   title: {
-    fontSize: 32,
+    fontSize: 28,
     fontWeight: '700',
   },
   sub: {
-    marginTop: 8,
+    marginTop: 4,
+    marginBottom: 16,
     color: '#6e6e73',
   }
 });
