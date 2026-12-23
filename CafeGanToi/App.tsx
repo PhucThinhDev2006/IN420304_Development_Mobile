@@ -13,7 +13,9 @@ export default function App() {
   const [likedIds, setLikedIds] = useState<string[]>([]);
 
   function toggleLike(id: string) {
-    setLikedIds
+    setLikedIds((prev) => 
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
   }
 
   return (
@@ -23,8 +25,8 @@ export default function App() {
         <CafeCard
         key={cafe.id}
         cafe={cafe}
-        liked={false}
-        onToggleLike={() => {}}
+        liked={likedIds.includes(cafe.id)}
+        onToggleLike={() => toggleLike(cafe.id)}
         />
       ))}
     </ScrollView>
