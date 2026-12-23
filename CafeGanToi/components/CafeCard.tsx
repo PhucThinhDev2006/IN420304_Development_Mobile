@@ -1,22 +1,30 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View} from "react-native";
+import { StyleProp, ViewStyle } from "react-native";
 import type { Cafe } from '../types';
+import { colors, radius, space } from "../theme";
 
 interface CafeCardProps {
     cafe: Cafe;
     liked: boolean;
     onToggleLike: () => void;
+    style?: StyleProp<ViewStyle>;
 }
 
-export default function CafeCard({ cafe, liked, onToggleLike }: CafeCardProps) {
+export default function CafeCard({ cafe, liked, onToggleLike, style }: CafeCardProps) {
     return (
-        <View style={styles.card}>
-            <View style={{ flex: 1 }}>
-                <Text style={styles.name}>{cafe.name}</Text>
-                <Text style={styles.address}>{cafe.address}</Text>
-                <Text style={styles.rating}>★ {cafe.rating}</Text>
+        <View style={[styles.card, style]}>
+            <View style={styles.avatar}>
+                <Text style={styles.avatarText}>{cafe.name[0]}</Text>
             </View>
-            <Pressable onPress={onToggleLike}>
-                <Text style={styles.heart}>{liked ? '♥' : '♡'}</Text>
+            <View style={styles.info}>
+                <Text style={styles.name} numberOfLines={1}>{cafe.name}</Text>
+                <Text style={styles.address} numberOfLines={1}>{cafe.address}</Text>
+                <View style={styles.badge}>
+                    <Text style={styles.badgeText}>★ {cafe.rating}</Text>
+                </View>
+            </View>
+            <Pressable onPress={onToggleLike} hitSlop={12}>
+                <Text style={[styles.heart, !liked && styles.heartOff]}>{liked ? '♥' : '♡'}</Text>
             </Pressable>
         </View>
     );
@@ -26,18 +34,48 @@ const styles = StyleSheet.create({
     card: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#fff',
-        borderRadius: 16,
-        padding: 16,
-        marginBottom: 12,
+        gap: space.md,
+        padding: space.md,
+        borderRadius: radius.card,
+        backgroundColor: colors.card,
+    },
+    avatar: {
+        width: 56,
+        height: 56,
+        borderRadius: 18,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.brand,
+    },
+    avatarText: { 
+        color: '#fff', 
+        fontSize: 24, 
+        fontWeight: '700' 
+    },
+    info: { 
+        flex: 1, 
+        gap: 2 
     },
     name: {
         fontSize: 18,
         fontWeight: '600',
+        color: colors.ink,
     },
     address: {
-        marginTop: 2,
-        color: '#6e6e73',
+        color: colors.mute,
+    },
+    badge: {
+        alignSelf: 'flex-start',
+        marginTop: 4,
+        paddingHorizontal: 10,
+        paddingVertical: 3,
+        borderRadius: radius.pill,
+        backgroundColor: '#fff4e0',
+    },
+    badgeText: { 
+        color: colors.star, 
+        fontWeight: '600', 
+        fontSize: 13 
     },
     rating: {
         marginTop: 6,
@@ -45,6 +83,9 @@ const styles = StyleSheet.create({
     },
     heart: {
         fontSize: 28,
-        color: '#ff375f',
+        color: colors.accent,
     },
+    heartOff: {
+        color: colors.mute,
+    }
 });
