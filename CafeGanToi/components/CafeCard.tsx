@@ -27,27 +27,24 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: '#fff',
-        borderRadius: 12,
+        borderRadius: 16,
         padding: 16,
         marginBottom: 12,
     },
     name: {
-        fontSize: 17,
+        fontSize: 18,
         fontWeight: '600',
-        color: '#6e6e73'
     },
     address: {
-        marginTop: 4,
+        marginTop: 2,
         color: '#6e6e73',
     },
     rating: {
         marginTop: 6,
-        color: '#d97706',
-        fontWeight: '600',
+        color: '#b45309',
     },
     heart: {
-        fontSize: 24,
-        color: '#e11d48',
-        paddingLeft: 12,
+        fontSize: 28,
+        color: '#ff375f',
     },
 });
