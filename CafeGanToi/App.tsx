@@ -1,27 +1,52 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useState } from 'react';
+import { StyleSheet, Text, ScrollView } from "react-native";
+import CafeCard from "./components/CafeCard";
+import type { Cafe } from './types';
+
+const CAFES: Cafe[] = [
+  { id: '1', name: 'Hoa Sen Coffee', address: '12 Đường Sen', rating: 4.6 },
+  { id: '2', name: 'Góc Phố', address: '34 Đường Phố', rating: 4.2 },
+  { id: '3', name: 'Mộc Cà Phê', address: '5 Hẻm Mộc', rating: 4.8 },
+];
 
 export default function App() {
+  const [likedIds, setLikedIds] = useState<string[]>([]);
+
+  function toggleLike(id: string) {
+    setLikedIds((prev) => 
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  }
+
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <Text style={styles.title}>Cà phê gần tôi</Text>
-      <Text style={styles.sub}>Xin chào ReactNative!</Text>
-    </View>
+      {CAFES.map((cafe) => (
+        <CafeCard
+        key={cafe.id}
+        cafe={cafe}
+        liked={likedIds.includes(cafe.id)}
+        onToggleLike={() => toggleLike(cafe.id)}
+        />
+      ))}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexGrow: 1,
+    padding: 20,
+    paddingTop: 64,
     backgroundColor: '#f5f5f7',
   },
   title: {
-    fontSize: 32,
+    fontSize: 28,
     fontWeight: '700',
   },
   sub: {
-    marginTop: 8,
+    marginTop: 4,
+    marginBottom: 16,
     color: '#6e6e73',
   }
 });
