@@ -1,10 +1,25 @@
 import { StyleSheet, Text, ScrollView } from "react-native";
+import CafeCard from "./components/CafeCard";
+import type { Cafe } from './types';
+
+const CAFES: Cafe[] = [
+  { id: '1', name: 'Hoa Sen Coffee', address: '12 Đường Sen', rating: 4.6 },
+  { id: '2', name: 'Góc Phố', address: '34 Đường Phố', rating: 4.2 },
+  { id: '3', name: 'Mộc Cà Phê', address: '5 Hẻm Mộc', rating: 4.8 },
+];
 
 export default function App() {
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.title}>Cà phê gần tôi</Text>
-      <Text style={styles.sub}>Xin chào ReactNative!</Text>
+      {CAFES.map((cafe) => (
+        <CafeCard
+        key={cafe.id}
+        cafe={cafe}
+        liked={false}
+        onToggleLike={() => {}}
+        />
+      ))}
     </ScrollView>
   );
 }
