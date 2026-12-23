@@ -24,6 +24,11 @@ export default function App() {
       <View style={styles.header}>
         <Text style={styles.title}>Cà phê gần tôi</Text>
       </View>
+
+      <View style={styles.pill}>
+          <Text style={styles.pillText}>♥ {likedIds.length}</Text>
+      </View>
+
       <Text style={styles.sub}>Đã thích: {likedIds.length}</Text>
       {CAFES.map((cafe) => (
         <CafeCard
@@ -58,5 +63,15 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 16,
     color: '#6e6e73',
-  }
+  },
+  pill: {
+    paddingHorizontal: space.md,
+    paddingVertical: space.sm,
+    borderRadius: radius.pill,
+    backgroundColor: colors.card,
+  },
+  pillText: { 
+    color: colors.accent, 
+    fontWeight: '600' 
+  },
 });
