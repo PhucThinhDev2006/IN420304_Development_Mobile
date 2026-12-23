@@ -11,14 +11,19 @@ interface CafeCardProps {
 
 export default function CafeCard({ cafe, liked, onToggleLike }: CafeCardProps) {
     return (
-        <View style={styles.card}>
-            <View style={{ flex: 1 }}>
-                <Text style={styles.name}>{cafe.name}</Text>
-                <Text style={styles.address}>{cafe.address}</Text>
-                <Text style={styles.rating}>★ {cafe.rating}</Text>
+        <View style={[styles.card, style]}>
+            <View style={styles.avatar}>
+                <Text style={styles.avatarText}>{cafe.name[0]}</Text>
             </View>
-            <Pressable onPress={onToggleLike}>
-                <Text style={styles.heart}>{liked ? '♥' : '♡'}</Text>
+            <View style={styles.info}>
+                <Text style={styles.name} numberOfLines={1}>{cafe.name}</Text>
+                <Text style={styles.address} numberOfLines={1}>{cafe.address}</Text>
+                <View style={styles.badge}>
+                    <Text style={styles.badgeText}>★ {cafe.rating}</Text>
+                </View>
+            </View>
+            <Pressable onPress={onToggleLike} hitSlop={12}>
+                <Text style={[styles.heart, !liked && styles.heartOff]}>{liked ? '♥' : '♡'}</Text>
             </Pressable>
         </View>
     );
