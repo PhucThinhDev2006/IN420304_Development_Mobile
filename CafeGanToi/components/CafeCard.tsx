@@ -36,7 +36,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         gap: space.md,
         padding: space.md,
-        marginBottom: 12,
         borderRadius: radius.card,
         backgroundColor: colors.card,
     },
