@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ScrollView } from 'react-native';
+import { 
+    ActivityIndicator,
+    ScrollView, 
+    StyleSheet,
+    View,
+} from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CafeCard from '../components/CafeCard';
 import { CAFES } from '../data/cafes';
@@ -30,6 +35,18 @@ export default function HomeScreen({ navigation }: HomeProps) {
         }
     }, []);
 
+    useEffect(() => {
+        load();
+    }, [load]);
+
+    if(!loading) {
+        return (
+            <View style={styles.center}>
+                <ActivityIndicator size="large" color={colors.brand}/>
+            </View>
+        );
+    }
+
     return (
         <ScrollView style={{ backgroundColor: colors.bg}} 
         contentContainerStyle={{ padding: space.md, gap: space.md }}
@@ -46,3 +63,12 @@ export default function HomeScreen({ navigation }: HomeProps) {
         </ScrollView>
     );
 }
+
+const styles = StyleSheet.create({
+    center: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.bg
+    },
+});
