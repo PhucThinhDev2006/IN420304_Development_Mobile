@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { 
     ActivityIndicator,
+    Pressable,
     ScrollView, 
     StyleSheet,
+    Text,
     View,
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -10,7 +12,7 @@ import CafeCard from '../components/CafeCard';
 import { CAFES } from '../data/cafes';
 import { fetchCafes } from '../services/api';
 import { useFavorites } from '../context/FavoritesContext';
-import { colors, space } from '../theme';
+import { colors, space, radius } from '../theme';
 import type { Cafe, RootStackParamList } from '../types';
 
 type HomeProps = NativeStackScreenProps<RootStackParamList, 'Home'>
@@ -47,6 +49,17 @@ export default function HomeScreen({ navigation }: HomeProps) {
         );
     }
 
+    if(error) {
+        return (
+            <View style={styles.center}>
+                <Text style={styles.errorText}>{error}</Text>
+                <Pressable style={styles.retry} onPress={() => load()}>
+                    <Text style={styles.retryText}>Thử lại</Text>
+                </Pressable>
+            </View>
+        );
+    }
+
     return (
         <ScrollView style={{ backgroundColor: colors.bg}} 
         contentContainerStyle={{ padding: space.md, gap: space.md }}
@@ -70,5 +83,20 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: colors.bg
+    },
+    errorText: {
+        fontSize: 16, 
+        color: colors.mute
+    },
+    retry: {
+        marginTop: space.md,
+        paddingHorizontal: 20, 
+        paddingVertical: 10,
+        borderRadius: radius.pill,
+        backgroundColor: colors.brand
+    },
+    retryText: {
+        color: '#fff',
+        fontWeight: '600'
     },
 });
