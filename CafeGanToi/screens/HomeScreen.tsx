@@ -1,15 +1,34 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ScrollView } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CafeCard from '../components/CafeCard';
 import { CAFES } from '../data/cafes';
+import { fetchCafes } from '../services/api';
 import { useFavorites } from '../context/FavoritesContext';
 import { colors, space } from '../theme';
-import type { RootStackParamList } from '../types';
+import type { Cafe, RootStackParamList } from '../types';
 
 type HomeProps = NativeStackScreenProps<RootStackParamList, 'Home'>
 
 export default function HomeScreen({ navigation }: HomeProps) {
     const { isFavorite, toggle} = useFavorites();
+    const [cafes, setCafes] = useState<Cafe[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [refreshing, setRefreshing] = useState(false);
+    const [error, setError] = useState<string|null>(null);
+
+    const load = useCallback(async (isRefresh = false) => {
+        try {
+            isRefresh ? setRefreshing(true) : setLoading(true);
+            setError(null);
+            setCafes(await fetchCafes());
+        } catch (e) {
+            setError('Không tải được dữ liệu.');
+        } finally {
+            setLoading(false);
+            setRefreshing(false);
+        }
+    }, []);
 
     return (
         <ScrollView style={{ backgroundColor: colors.bg}} 
