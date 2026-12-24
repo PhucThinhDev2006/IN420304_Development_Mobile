@@ -21,6 +21,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
                 cafe={cafe}
                 liked={isFavorite(cafe.id)}
                 onToggleLike={() => toggle(cafe.id)}
+                onPress={() => navigation.navigate('Detail', { cafe })}
             />
             ))}
         </ScrollView>
