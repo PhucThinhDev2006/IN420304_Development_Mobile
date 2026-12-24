@@ -6,6 +6,7 @@ import {
     ScrollView, 
     StyleSheet,
     Text,
+    TextInput,
     View,
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -75,6 +76,12 @@ export default function HomeScreen({ navigation }: HomeProps) {
         );
     }
 
+    const header = (
+        <view style={styles.header}>
+            <TextInput style={styles.search} placeholder='Tìm quán..' value={query} onChangeText={setQuery} clearButtonMode='while-editing'/>
+        </view>
+    );
+
     return (
         <FlatList style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.list} data={visible} keyExtractor={(item) => item.id} renderItem={({ item }) => (
             <CafeCard
@@ -84,7 +91,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
                 onPress={() => navigation.navigate('Detail', { cafe: item })}
             />
         )}
-        ListEmptyComponent={<Text style={styles.empty}>Không có quán phù hợp.</Text>}
+        ListEmptyComponent={header}
         />
     );
 }
@@ -120,5 +127,15 @@ const styles = StyleSheet.create({
         color: colors.mute, 
         marginTop: 40, 
         fontSize: 16 
+    },
+    header: {
+        gap: space.sm,
+        marginBottom: space.sm
+    },
+    search: {
+        padding: 12,
+        borderRadius: radius.card,
+        backgroundColor: colors.card,
+        fontSize: 16
     },
 });
