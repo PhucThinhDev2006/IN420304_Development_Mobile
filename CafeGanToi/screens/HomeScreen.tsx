@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { 
     ActivityIndicator,
+    FlatList,
     Pressable,
     ScrollView, 
     StyleSheet,
@@ -9,7 +10,6 @@ import {
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CafeCard from '../components/CafeCard';
-import { CAFES } from '../data/cafes';
 import { fetchCafes } from '../services/api';
 import { useFavorites } from '../context/FavoritesContext';
 import { colors, space, radius } from '../theme';
@@ -76,19 +76,16 @@ export default function HomeScreen({ navigation }: HomeProps) {
     }
 
     return (
-        <ScrollView style={{ backgroundColor: colors.bg}} 
-        contentContainerStyle={{ padding: space.md, gap: space.md }}
-        >
-            {CAFES.map((cafe) => (
-                <CafeCard
-                key={cafe.id}
-                cafe={cafe}
-                liked={isFavorite(cafe.id)}
-                onToggleLike={() => toggle(cafe.id)}
-                onPress={() => navigation.navigate('Detail', { cafe })}
+        <FlatList style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.list} data={visible} keyExtractor={(item) => item.id} renderItem={({ item }) => (
+            <CafeCard
+                cafe={item}
+                liked={isFavorite(item.id)}
+                onToggleLike={() => toggle(item.id)}
+                onPress={() => navigation.navigate('Detail', { cafe: item })}
             />
-            ))}
-        </ScrollView>
+        )}
+        ListEmptyComponent={<Text style={styles.empty}>Không có quán phù hợp.</Text>}
+        />
     );
 }
 
@@ -113,5 +110,15 @@ const styles = StyleSheet.create({
     retryText: {
         color: '#fff',
         fontWeight: '600'
+    },
+    list: { 
+        padding: space.md, 
+        gap: space.md 
+    },
+    empty: { 
+        textAlign: 'center', 
+        color: colors.mute, 
+        marginTop: 40, 
+        fontSize: 16 
     },
 });
