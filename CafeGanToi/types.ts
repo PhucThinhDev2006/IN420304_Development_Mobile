@@ -1,3 +1,5 @@
+import type { NavigatorScreenParams } from "@react-navigation/native";
+
 export interface Cafe {
     id: string;
     name: string;
@@ -15,4 +17,10 @@ export interface Cafe {
 export type RootStackParamList = {
     Home: undefined;
     Detail: { cafe: Cafe };
+};
+
+export type TabParamList = {
+    Explore: NavigatorScreenParams<RootStackParamList>;
+    Favorites: undefined;
+    Profile: undefined;
 };
