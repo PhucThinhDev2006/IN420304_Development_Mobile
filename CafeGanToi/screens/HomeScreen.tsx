@@ -3,7 +3,7 @@ import {
     ActivityIndicator,
     FlatList,
     Pressable,
-    ScrollView, 
+    RefreshControl,
     StyleSheet,
     Text,
     TextInput,
@@ -11,8 +11,10 @@ import {
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CafeCard from '../components/CafeCard';
+import Chip from '../components/Chip';
 import { fetchCafes } from '../services/api';
 import { useFavorites } from '../context/FavoritesContext';
+import { TAGS } from '../data/cafes';
 import { colors, space, radius } from '../theme';
 import type { Cafe, RootStackParamList } from '../types';
 
@@ -79,6 +81,15 @@ export default function HomeScreen({ navigation }: HomeProps) {
     const header = (
         <view style={styles.header}>
             <TextInput style={styles.search} placeholder='Tìm quán..' value={query} onChangeText={setQuery} clearButtonMode='while-editing'/>
+            <View style={styles.row}>
+                {TAGS.map((t) => (
+                    <Chip key={t} label={t} active={tag === t} onPress={() => setTag(tag === t ? null: t)}/>
+                ))}
+            </View>
+            <View style={styles.row}>
+                <Chip label="Điểm cao" active={sortBy === 'rating'} onPress={() => setSortBy('rating')}/>
+                <Chip label="Tên A-Z" active={sortBy === 'name'} onPress={() => setSortBy('name')}/>
+            </View>
         </view>
     );
 
@@ -92,6 +103,8 @@ export default function HomeScreen({ navigation }: HomeProps) {
             />
         )}
         ListEmptyComponent={header}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)}/>}
+        keyboardShouldPersistTaps="handled"
         />
     );
 }
@@ -137,5 +150,10 @@ const styles = StyleSheet.create({
         borderRadius: radius.card,
         backgroundColor: colors.card,
         fontSize: 16
+    },
+    row: {
+        flexDirection: 'row',
+        flexWrap: 'wrap', 
+        gap: space.sm
     },
 });
