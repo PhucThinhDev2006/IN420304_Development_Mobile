@@ -7,12 +7,13 @@ interface CafeCardProps {
     cafe: Cafe;
     liked: boolean;
     onToggleLike: () => void;
+    onPress: () => void;
     style?: StyleProp<ViewStyle>;
 }
 
-export default function CafeCard({ cafe, liked, onToggleLike, style }: CafeCardProps) {
+export default function CafeCard({ cafe, liked, onToggleLike, onPress, style }: CafeCardProps) {
     return (
-        <View style={[styles.card, style]}>
+        <Pressable onPress={onPress} style={[styles.card, style]}>
             <View style={styles.avatar}>
                 <Text style={styles.avatarText}>{cafe.name[0]}</Text>
             </View>
@@ -26,7 +27,7 @@ export default function CafeCard({ cafe, liked, onToggleLike, style }: CafeCardP
             <Pressable onPress={onToggleLike} hitSlop={12}>
                 <Text style={[styles.heart, !liked && styles.heartOff]}>{liked ? '♥' : '♡'}</Text>
             </Pressable>
-        </View>
+        </Pressable>
     );
 }
 

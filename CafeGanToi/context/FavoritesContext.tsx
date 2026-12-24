@@ -1,0 +1,29 @@
+import { createContext, useContext, useState } from "react";
+import type { ReactNode } from "react";
+
+interface FavoritesContextValue {
+    ids: string[];
+    toggle: (id: string) => void;
+    isFavorite: (id: string) => boolean;
+}
+
+const FavoritesContext = createContext<FavoritesContextValue|null>(null);
+
+export function FavoritesProvider({ children }: { children: ReactNode}) {
+    const [ids, setIds] = useState<string[]>([]);
+
+    function toggle(id: string) {
+        setIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id): [...prev, id]));
+    }
+
+    const value = { ids, toggle, isFavorite: (id: string) => ids.includes(id) };
+    return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>
+}
+
+export function useFavorites() {
+    const value = useContext(FavoritesContext);
+    if(!value) {
+        throw new Error('useFavorites must be used inside <FavoritesProvider>');
+    }
+    return value;
+}
