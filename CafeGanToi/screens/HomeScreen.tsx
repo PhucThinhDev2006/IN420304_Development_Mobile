@@ -16,6 +16,7 @@ import { colors, space, radius } from '../theme';
 import type { Cafe, RootStackParamList } from '../types';
 
 type HomeProps = NativeStackScreenProps<RootStackParamList, 'Home'>
+type SortBy = 'rating' | 'name';
 
 export default function HomeScreen({ navigation }: HomeProps) {
     const { isFavorite, toggle} = useFavorites();
@@ -23,6 +24,9 @@ export default function HomeScreen({ navigation }: HomeProps) {
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState<string|null>(null);
+    const[query, setQuery] = useState('');
+    const [tag, setTag] = useState<string|null>(null);
+    const [sortBy, setSortBy] = useState<SortBy>('rating');
 
     const load = useCallback(async (isRefresh = false) => {
         try {
@@ -40,6 +44,17 @@ export default function HomeScreen({ navigation }: HomeProps) {
     useEffect(() => {
         load();
     }, [load]);
+
+    const visible = useMemo(() => {
+        const q = query.trim().toLocaleLowerCase();
+        let list = cafes.filter((c) => c.name.toLocaleLowerCase().includes(q));
+        if(tag) {
+            list = list.filter((c) => c.tags.includes(tag));
+        }
+        const byRating = (a: Cafe, b: Cafe) => b.rating - a.rating;
+        const byName = (a: Cafe, b: Cafe) => a.name.localeCompare(b.name, 'vi');
+        return [...list].sort(sortBy === 'rating' ? byRating:byName);
+    }, [cafes, query, tag, sortBy]);
 
     if(!loading) {
         return (
