@@ -12,7 +12,7 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CafeCard from '../components/CafeCard';
 import Chip from '../components/Chip';
-import { fetchCafes } from '../services/api';
+import { fetchCafesPage } from '../services/api';
 import { useFavorites } from '../context/FavoritesContext';
 import { TAGS } from '../data/cafes';
 import { colors, space, radius } from '../theme';
@@ -25,6 +25,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
     const { isFavorite, toggle} = useFavorites();
     const [cafes, setCafes] = useState<Cafe[]>([]);
     const [loading, setLoading] = useState(true);
+    const[progress, setProgress] = useState(0);
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState<string|null>(null);
     const[query, setQuery] = useState('');
@@ -35,7 +36,19 @@ export default function HomeScreen({ navigation }: HomeProps) {
         try {
             isRefresh ? setRefreshing(true) : setLoading(true);
             setError(null);
-            setCafes(await fetchCafes());
+            setProgress(0);
+            let page = 1;
+            let totalPages = 1;
+            let all: Cafe[] = [];
+            while(page <= totalPages) {
+                const res = await fetchCafesPage(page);
+                totalPages = res.totalPages;
+                all = [...all, ...res.items];
+                setCafes(all);
+                setProgress(page/totalPages);
+                setLoading(false);
+                page += 1;
+            }
         } catch (e) {
             setError('Không tải được dữ liệu.');
         } finally {
