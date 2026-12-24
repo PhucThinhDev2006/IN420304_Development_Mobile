@@ -72,7 +72,7 @@ npx expo start
 | **01** | Tổng quan lập trình di động *(Khởi tạo Expo & Hello World)* | ✅ Hoàn thành | `bai-01` |
 | **02** | Ứng dụng Native và React cơ bản *(Component, Props, State)* | ✅ Hoàn thành | `bai-02` |
 | **03** | Flexbox và bố cục *(StyleSheet, Responsive Layout)* | ✅ Hoàn thành | `bai-03` |
-| **04** | Điều hướng giữa các màn hình *(Stack, Tab, Drawer)* | ⬜ Chưa làm | — |
+| **04** | Điều hướng giữa các màn hình *(Stack, Tab, Drawer)* | ✅ Hoàn thành | `bai-04` |
 | **05** | Hiển thị danh sách *(FlatList, Lọc, Tìm kiếm, API)* | ⬜ Chưa làm | — |
 | **06** | Hiển thị tiến độ *(Loading, Progress, Stepper)* | ⬜ Chưa làm | — |
 | **07** | Định vị và bản đồ *(Location, GPS, Map)* | ⬜ Chưa làm | — |
