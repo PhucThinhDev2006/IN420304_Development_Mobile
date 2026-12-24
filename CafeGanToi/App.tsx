@@ -1,10 +1,13 @@
+import { NavigationContainer } from "@react-navigation/native";
 import { FavoritesProvider } from "./context/FavoritesContext";
-import HomeScreen from "./screens/HomeScreen";
+import AppNavigator from './navigation/AppNavigator'
 
 export default function App() {
   return (
     <FavoritesProvider>
-      <HomeScreen/>
+      <NavigationContainer>
+        <AppNavigator/>
+      </NavigationContainer>
     </FavoritesProvider>
   );
 }

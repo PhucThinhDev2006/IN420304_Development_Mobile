@@ -11,3 +11,8 @@ export interface Cafe {
 
     ratingCounts: number[];
 }
+
+export type RootStackParamList = {
+    Home: undefined;
+    Detail: { cafe: Cafe };
+};
