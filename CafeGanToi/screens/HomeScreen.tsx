@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { 
-    ActivityIndicator,
     FlatList,
     Pressable,
     RefreshControl,
@@ -12,7 +11,10 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CafeCard from '../components/CafeCard';
 import Chip from '../components/Chip';
-import { fetchCafes } from '../services/api';
+import FeaturedCarousel from '../components/FeaturedCarousel';
+import ProgressBar from '../components/ProgressBar';
+import SkeletonCard from '../components/SkeletonCard';
+import { fetchCafesPage } from '../services/api';
 import { useFavorites } from '../context/FavoritesContext';
 import { TAGS } from '../data/cafes';
 import { colors, space, radius } from '../theme';
@@ -25,6 +27,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
     const { isFavorite, toggle} = useFavorites();
     const [cafes, setCafes] = useState<Cafe[]>([]);
     const [loading, setLoading] = useState(true);
+    const[progress, setProgress] = useState(0);
     const [refreshing, setRefreshing] = useState(false);
     const [error, setError] = useState<string|null>(null);
     const[query, setQuery] = useState('');
@@ -35,7 +38,19 @@ export default function HomeScreen({ navigation }: HomeProps) {
         try {
             isRefresh ? setRefreshing(true) : setLoading(true);
             setError(null);
-            setCafes(await fetchCafes());
+            setProgress(0);
+            let page = 1;
+            let totalPages = 1;
+            let all: Cafe[] = [];
+            while(page <= totalPages) {
+                const res = await fetchCafesPage(page);
+                totalPages = res.totalPages;
+                all = [...all, ...res.items];
+                setCafes(all);
+                setProgress(page/totalPages);
+                setLoading(false);
+                page += 1;
+            }
         } catch (e) {
             setError('Không tải được dữ liệu.');
         } finally {
@@ -59,10 +74,15 @@ export default function HomeScreen({ navigation }: HomeProps) {
         return [...list].sort(sortBy === 'rating' ? byRating:byName);
     }, [cafes, query, tag, sortBy]);
 
+    const featured = useMemo(
+        () => [...cafes].sort((a, b) => b.rating - a.rating).slice(0, 4),
+        [cafes]
+    );
+
     if(!loading) {
         return (
-            <View style={styles.center}>
-                <ActivityIndicator size="large" color={colors.brand}/>
+            <View style={[styles.list, { backgroundColor: colors.bg, flex: 1 }]}>
+                {[1, 2, 3, 4].map((i) => <SkeletonCard key={i} />)}
             </View>
         );
     }
@@ -80,6 +100,13 @@ export default function HomeScreen({ navigation }: HomeProps) {
 
     const header = (
         <view style={styles.header}>
+            {progress < 1 && (
+                <View style={{ gap: 6 }}>
+                    <ProgressBar value={progress} />
+                    <Text style={styles.progressText}>Đang tải {Math.round(progress * 100)}%</Text>
+                </View>
+            )}
+            <FeaturedCarousel items={featured} />
             <TextInput style={styles.search} placeholder='Tìm quán..' value={query} onChangeText={setQuery} clearButtonMode='while-editing'/>
             <View style={styles.row}>
                 {TAGS.map((t) => (
@@ -142,7 +169,7 @@ const styles = StyleSheet.create({
         fontSize: 16 
     },
     header: {
-        gap: space.sm,
+        gap: space.md,
         marginBottom: space.sm
     },
     search: {
@@ -155,5 +182,9 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         flexWrap: 'wrap', 
         gap: space.sm
+    },
+    progressText: {
+        color: colors.mute,
+        fontSize: 13
     },
 });
