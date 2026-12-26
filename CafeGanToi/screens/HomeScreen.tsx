@@ -15,6 +15,7 @@ import FeaturedCarousel from '../components/FeaturedCarousel';
 import ProgressBar from '../components/ProgressBar';
 import SkeletonCard from '../components/SkeletonCard';
 import { fetchCafesPage } from '../services/api';
+import useUserLocation from '../hooks/useUserLocation';
 import { useFavorites } from '../context/FavoritesContext';
 import { TAGS } from '../data/cafes';
 import { colors, space, radius } from '../theme';
@@ -25,6 +26,7 @@ type SortBy = 'rating' | 'name';
 
 export default function HomeScreen({ navigation }: HomeProps) {
     const { isFavorite, toggle} = useFavorites();
+    const { coords } = useUserLocation();
     const [cafes, setCafes] = useState<Cafe[]>([]);
     const [loading, setLoading] = useState(true);
     const[progress, setProgress] = useState(0);
