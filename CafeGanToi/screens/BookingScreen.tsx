@@ -38,6 +38,8 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
     const [guests, setGuests] = useState(2);
+    const [when, setWhen] = useState(new Date(Date.now() + 60 * 60 * 1000));
+    const [pickerMode, setPickerMode] = useState<'date'|'time'|null>(null);
 
     return (
         <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
@@ -47,6 +49,19 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
             </Field>
             <Field label="Số điện thoại">
                 <TextInput style={styles.input} value={phone} onChangeText={setPhone} placeholder="09xxxxxxxx" keyboardType="phone-pad" maxLength={10}/>
+            </Field>
+            <Field label="Số người">
+                <View style={styles.row}>
+                    {GUESTS.map((g) => (
+                        <Chip key={g} label={`${g}`} active={guests === g} onPress={() => setGuests(g)}/>
+                    ))}
+                </View>
+            </Field>
+            <Field label="Ngày giờ">
+                <View style={styles.row}>
+                    <Chip label={when.toLocaleDateString('vi-VN')} onPress={() => setPickerMode('date')}/>
+                    <Chip label={when.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} onPress={() => setPickerMode('time')}/>
+                </View>
             </Field>
         </ScrollView>
     );
