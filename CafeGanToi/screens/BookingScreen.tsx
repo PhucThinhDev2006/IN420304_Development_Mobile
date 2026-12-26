@@ -1,13 +1,15 @@
 import { 
+    Platform,
     ScrollView,
     StyleSheet,
     Text,
     TextInput,
     View,
 } from "react-native";
+import DateTimePicker from "@react-native-community/datetimepicker";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import Chip from "../components/Chip";
-import { use, useState } from "react";
+import { useState } from "react";
 import { ReactNode } from "react";
 import { colors, radius, space } from "../theme";
 import type { RootStackParamList } from "../types";
@@ -45,7 +47,7 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
         <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
             <Text style={styles.title}>Đặt bàn tại {cafe.name}</Text>
             <Field label="Họ tên">
-                <TextInput style={styles.input} value={name} onChangeText={setName} passwordRules="Nguyễn Văn A"/>
+                <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Nguyễn Văn A"/>
             </Field>
             <Field label="Số điện thoại">
                 <TextInput style={styles.input} value={phone} onChangeText={setPhone} placeholder="09xxxxxxxx" keyboardType="phone-pad" maxLength={10}/>
@@ -63,6 +65,20 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
                     <Chip label={when.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} onPress={() => setPickerMode('time')}/>
                 </View>
             </Field>
+            {pickerMode && (
+                <DateTimePicker value={when} mode={pickerMode} onChange={(event, picked) => {
+                    if (Platform.OS === 'android'){
+                        setPickerMode(null);
+                    } 
+                    if (picked) {
+                        setWhen(picked);
+                    }
+                }}
+                />
+            )}
+            {pickerMode && Platform.OS === 'ios' && (
+                <Chip label="Xong" active onPress={() => setPickerMode(null)}/>
+            )}
         </ScrollView>
     );
 }
