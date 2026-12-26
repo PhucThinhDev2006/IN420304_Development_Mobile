@@ -72,7 +72,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
 
     const visible = useMemo(() => {
         const q = query.trim().toLocaleLowerCase();
-        let list = cafes.filter((c) => c.name.toLocaleLowerCase().includes(q));
+        let list = withDistance.filter((c) => c.name.toLocaleLowerCase().includes(q));
         if(tag) {
             list = list.filter((c) => c.tags.includes(tag));
         }
@@ -88,7 +88,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
         [cafes]
     );
 
-    if(!loading) {
+    if(loading) {
         return (
             <View style={[styles.list, { backgroundColor: colors.bg, flex: 1 }]}>
                 {[1, 2, 3, 4].map((i) => <SkeletonCard key={i} />)}
@@ -139,7 +139,8 @@ export default function HomeScreen({ navigation }: HomeProps) {
                 onPress={() => navigation.navigate('Detail', { cafe: item })}
             />
         )}
-        ListEmptyComponent={header}
+        ListHeaderComponent={header}
+        ListEmptyComponent={<Text style={styles.empty}>Không có quán phù hợp.</Text>}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)}/>}
         keyboardShouldPersistTaps="handled"
         />
