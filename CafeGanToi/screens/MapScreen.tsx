@@ -29,13 +29,13 @@ export default function MapScreen({ navigation }: MapProps) {
                 ))}
             </MapView>
 
-            (status === 'denied' && (
+            {status === 'denied' && (
                 <View style={styles.banner}>
                     <Text style={styles.bannerText}>
                         Chưa có quyền vị trí. Bản đồ hiện trong khu vực mặc định.
                     </Text>
                 </View>
-            ))
+            )}
         </View>
     );
 }
