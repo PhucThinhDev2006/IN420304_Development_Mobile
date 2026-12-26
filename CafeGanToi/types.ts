@@ -25,6 +25,7 @@ export type RootStackParamList = {
 
 export type TabParamList = {
     Explore: NavigatorScreenParams<RootStackParamList>;
+    Map: undefined;
     Favorites: undefined;
     Profile: undefined;
 };
