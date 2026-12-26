@@ -32,6 +32,7 @@ export interface CafeWithDistance extends Cafe {
 export type RootStackParamList = {
     Home: undefined;
     Detail: { cafe: Cafe };
+    Booking: { cafe: Cafe };
 };
 
 export type TabParamList = {
