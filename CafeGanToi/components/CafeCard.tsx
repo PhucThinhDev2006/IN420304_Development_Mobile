@@ -2,9 +2,10 @@ import { Pressable, StyleSheet, Text, View} from "react-native";
 import { StyleProp, ViewStyle } from "react-native";
 import type { Cafe } from '../types';
 import { colors, radius, space } from "../theme";
+import type { CafeWithDistance } from "../types";
 
 interface CafeCardProps {
-    cafe: Cafe;
+    cafe: CafeWithDistance;
     liked: boolean;
     onToggleLike: () => void;
     onPress: () => void;
@@ -19,7 +20,10 @@ export default function CafeCard({ cafe, liked, onToggleLike, onPress, style }: 
             </View>
             <View style={styles.info}>
                 <Text style={styles.name} numberOfLines={1}>{cafe.name}</Text>
-                <Text style={styles.address} numberOfLines={1}>{cafe.address}</Text>
+                <Text style={styles.address} numberOfLines={1}>
+                    {cafe.address}
+                    {cafe.km != null ? ` · ${cafe.km.toFixed(1)} km` : ''}
+                </Text>
                 <View style={styles.badge}>
                     <Text style={styles.badgeText}>★ {cafe.rating}</Text>
                 </View>
