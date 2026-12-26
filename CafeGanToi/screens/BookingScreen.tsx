@@ -11,6 +11,8 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import Chip from "../components/Chip";
 import { useState } from "react";
+import { useBookings } from "../context/BookingsContext";
+import { validateBooking } from "../utils/validate";
 import { ReactNode } from "react";
 import { colors, radius, space } from "../theme";
 import type { RootStackParamList } from "../types";
@@ -37,6 +39,7 @@ function Field({ label, error, children }: FieldProps) {
 
 export default function BookingScreen({ route, navigation }: BookingProps) {
     const { cafe } = route.params;
+    const { add } = useBookings();
 
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
@@ -46,6 +49,27 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
     const [note, setNote] = useState('');
     const [remind, setRemind] = useState(true);
     const [submitted, setSubmitted] = useState(false);
+
+    const errors = validateBooking({ name, phone, when });
+    const shown = submitted ? errors: {};
+
+    function onSubmit() {
+        setSubmitted(true);
+        if(Object.keys(errors).length > 0) {
+            return;
+        }
+        add({
+            id: String(Date.now()),
+            cafe,
+            name: name.trim(),
+            phone,
+            guests,
+            when: when.toISOString(),
+            note,
+            remind
+        });
+        navigation.goBack();
+    }
 
     return (
         <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
