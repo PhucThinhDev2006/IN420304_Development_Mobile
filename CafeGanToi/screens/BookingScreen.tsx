@@ -2,6 +2,7 @@ import {
     Platform,
     ScrollView,
     StyleSheet,
+    Switch,
     Text,
     TextInput,
     View,
@@ -42,6 +43,9 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
     const [guests, setGuests] = useState(2);
     const [when, setWhen] = useState(new Date(Date.now() + 60 * 60 * 1000));
     const [pickerMode, setPickerMode] = useState<'date'|'time'|null>(null);
+    const [note, setNote] = useState('');
+    const [remind, setRemind] = useState(true);
+    const [submitted, setSubmitted] = useState(false);
 
     return (
         <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
@@ -73,12 +77,18 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
                     if (picked) {
                         setWhen(picked);
                     }
-                }}
-                />
+                }}/>
             )}
             {pickerMode && Platform.OS === 'ios' && (
                 <Chip label="Xong" active onPress={() => setPickerMode(null)}/>
             )}
+            <Field label="Ghi chú">
+                <TextInput style={[styles.input, { height: 90, textAlignVertical: 'top' }]} value={note} onChangeText={setNote} placeholder="Ví dụ: Cần ổ cắm, chỗ yên tĩnh" multiline/>
+            </Field>
+            <View style={styles.switchRow}>
+                <Text style={styles.label}>Nhắc lịch trước 30 phút</Text>
+                <Switch value={remind} onValueChange={setRemind}/>
+            </View>
         </ScrollView>
     );
 }
@@ -111,5 +121,10 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         flexWrap: 'wrap',
         gap: space.sm
+    },
+    switchRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center'
     },
 });
