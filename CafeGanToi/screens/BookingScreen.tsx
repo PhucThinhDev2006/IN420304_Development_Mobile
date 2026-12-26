@@ -9,11 +9,13 @@ import {
     TextInput,
     View,
 } from "react-native";
+import ConfirmModal from "../components/ConfirmModal";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import Chip from "../components/Chip";
 import { useState } from "react";
 import { useBookings } from "../context/BookingsContext";
+import { useToast } from "../context/ToastContext";
 import { validateBooking } from "../utils/validate";
 import { ReactNode } from "react";
 import { colors, radius, space } from "../theme";
@@ -42,6 +44,7 @@ function Field({ label, error, children }: FieldProps) {
 export default function BookingScreen({ route, navigation }: BookingProps) {
     const { cafe } = route.params;
     const { add } = useBookings();
+    const toast = useToast();
 
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
@@ -51,15 +54,23 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
     const [note, setNote] = useState('');
     const [remind, setRemind] = useState(true);
     const [submitted, setSubmitted] = useState(false);
+    const [confirming, setConfirming] = useState(false);
 
     const errors = validateBooking({ name, phone, when });
     const shown = submitted ? errors: {};
 
+    // Step 1: validate, then ask the user to confirm
     function onSubmit() {
         setSubmitted(true);
         if(Object.keys(errors).length > 0) {
             return;
         }
+        setConfirming(true);
+    }
+
+    // Step 2: the user confirmed, so save, tell them, and leave
+    function onConfirm() {
+        setConfirming(false);
         add({
             id: String(Date.now()),
             cafe,
@@ -68,8 +79,9 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
             guests,
             when: when.toISOString(),
             note,
-            remind
+            remind,
         });
+        toast.show('Đã đặt bàn tại ${cafe.name}');
         navigation.goBack();
     }
 
@@ -120,6 +132,7 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
                     <Text style={styles.btnText}>Đặt bàn</Text>
                 </Pressable>
             </ScrollView>
+            <ConfirmModal visible={confirming} title="Xác nhận đặt bàn?" message={`${cafe.name}\n${when.toLocaleString('vi-VN')} · ${guests} người`} confirmLabel="Đặt bàn" onConfirm={onConfirm} onCancel={() => setConfirming(false)}/>
         </KeyboardAvoidingView>
     );
 }
