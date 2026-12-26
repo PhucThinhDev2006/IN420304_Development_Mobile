@@ -76,6 +76,6 @@ npx expo start
 | **05** | Hiển thị danh sách *(FlatList, Lọc, Tìm kiếm, API)* | ✅ Hoàn thành | `bai-05` |
 | **06** | Hiển thị tiến độ *(Loading, Progress, Stepper)* | ✅ Hoàn thành | `bai-06` |
 | **07** | Định vị và bản đồ *(Location, GPS, Map)* | ✅ Hoàn thành | `bai-07` |
-| **08** | Thu thập đầu vào từ người dùng *(Form, Input, Picker, Switch, Date)* | ⬜ Chưa làm | — |
+| **08** | Thu thập đầu vào từ người dùng *(Form, Input, Picker, Switch, Date)* | ✅ Hoàn thành | `bai-08` |
 | **09** | Màn hình Modal *(Dialog, Xác nhận, Thông báo)* | ⬜ Chưa làm | — |
 | **10** | Cử chỉ người dùng *(Gesture, Vuốt, Chạm & Bài tập lớn)* | ⬜ Chưa làm | — |
