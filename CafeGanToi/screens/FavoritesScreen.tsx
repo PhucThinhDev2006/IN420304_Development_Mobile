@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text } from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import CafeCard from "../components/CafeCard";
 import { CAFES } from "../data/cafes";
@@ -9,23 +9,26 @@ import type { TabParamList } from '../types';
 type FavoritesProps = BottomTabScreenProps<TabParamList, 'Favorites'>;
 
 export default function FavoritesScreen({ navigation }: FavoritesProps) {
-    const { isFavorite, toggle } = useFavorites();
+    const { isFavorite, toggle, clear } = useFavorites();
     const favorites = CAFES.filter((c) => isFavorite(c.id));
+
+    function confirmClear() {
+        Alert.alert('Xóa tất cả?', 'Bạn sẽ bỏ yêu thích toàn bộ quán.', [
+            { text: 'Hủy', style: 'cancel' },
+            { text: 'Xóa', style: 'destructive', onPress: clear },
+        ]);
+    }
 
     return (
         <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={{ padding: space.md, gap: space.md, flexGrow: 1 }}>
             {favorites.length === 0 && (
                 <Text style={styles.empty}>Chưa có quán nào. Bấm ♥ ở màn hình Khám phá nhé</Text>
             )}
-            {favorites.map((cafe) => (
-                <CafeCard
-                key={cafe.id}
-                cafe={cafe}
-                liked
-                onToggleLike={() => toggle(cafe.id)}
-                onPress={() => navigation.navigate('Explore', { screen: 'Detail', params: { cafe } })}
-                />
-            ))}
+            {favorites.length > 0 && (
+                <Pressable onPress={confirmClear}>
+                    <Text style={styles.clear}>Xóa tất cả</Text>
+                </Pressable>
+            )}
         </ScrollView>
     );
 }
@@ -36,5 +39,10 @@ const styles = StyleSheet.create({
         color: colors.mute,
         marginTop: 80,
         fontSize: 16
+    },
+    clear: { 
+        alignSelf: 'flex-end', 
+        color: colors.accent, 
+        fontWeight: '600' 
     },
 });
