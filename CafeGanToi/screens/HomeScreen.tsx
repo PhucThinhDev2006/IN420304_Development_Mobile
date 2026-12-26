@@ -19,10 +19,11 @@ import useUserLocation from '../hooks/useUserLocation';
 import { useFavorites } from '../context/FavoritesContext';
 import { TAGS } from '../data/cafes';
 import { colors, space, radius } from '../theme';
-import type { Cafe, RootStackParamList } from '../types';
+import { distanceKm } from '../utils/distance';
+import type { Cafe, CafeWithDistance, RootStackParamList } from '../types';
 
 type HomeProps = NativeStackScreenProps<RootStackParamList, 'Home'>
-type SortBy = 'rating' | 'name';
+type SortBy = 'rating'|'name'|'near';
 
 export default function HomeScreen({ navigation }: HomeProps) {
     const { isFavorite, toggle} = useFavorites();
@@ -65,6 +66,10 @@ export default function HomeScreen({ navigation }: HomeProps) {
         load();
     }, [load]);
 
+    const withDistance = useMemo(
+        () => cafes.map((c): CafeWithDistance => ({ ...c, km: coords ? distanceKm(coords, c): null })), [cafes, coords]
+    );
+
     const visible = useMemo(() => {
         const q = query.trim().toLocaleLowerCase();
         let list = cafes.filter((c) => c.name.toLocaleLowerCase().includes(q));
@@ -73,8 +78,10 @@ export default function HomeScreen({ navigation }: HomeProps) {
         }
         const byRating = (a: Cafe, b: Cafe) => b.rating - a.rating;
         const byName = (a: Cafe, b: Cafe) => a.name.localeCompare(b.name, 'vi');
-        return [...list].sort(sortBy === 'rating' ? byRating:byName);
-    }, [cafes, query, tag, sortBy]);
+        const byNear = (a: CafeWithDistance, b: CafeWithDistance) => (a.km ?? Infinity) - (b.km ?? Infinity);
+        const compare = { rating: byRating, name: byName, near: byNear }[sortBy];
+        return [...list].sort(compare);
+    }, [withDistance, query, tag, sortBy]);
 
     const featured = useMemo(
         () => [...cafes].sort((a, b) => b.rating - a.rating).slice(0, 4),
@@ -101,7 +108,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
     }
 
     const header = (
-        <view style={styles.header}>
+        <View style={styles.header}>
             {progress < 1 && (
                 <View style={{ gap: 6 }}>
                     <ProgressBar value={progress} />
@@ -118,8 +125,9 @@ export default function HomeScreen({ navigation }: HomeProps) {
             <View style={styles.row}>
                 <Chip label="Điểm cao" active={sortBy === 'rating'} onPress={() => setSortBy('rating')}/>
                 <Chip label="Tên A-Z" active={sortBy === 'name'} onPress={() => setSortBy('name')}/>
+                {coords && <Chip label='Gần tôi' active={sortBy === 'near'} onPress={() => setSortBy('near')} />}
             </View>
-        </view>
+        </View>
     );
 
     return (
