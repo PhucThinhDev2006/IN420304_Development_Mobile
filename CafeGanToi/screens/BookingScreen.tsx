@@ -15,6 +15,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import Chip from "../components/Chip";
 import { useState } from "react";
 import { useBookings } from "../context/BookingsContext";
+import { useToast } from "../context/ToastContext";
 import { validateBooking } from "../utils/validate";
 import { ReactNode } from "react";
 import { colors, radius, space } from "../theme";
@@ -43,6 +44,7 @@ function Field({ label, error, children }: FieldProps) {
 export default function BookingScreen({ route, navigation }: BookingProps) {
     const { cafe } = route.params;
     const { add } = useBookings();
+    const toast = useToast();
 
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
@@ -79,6 +81,7 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
             note,
             remind,
         });
+        toast.show('Đã đặt bàn tại ${cafe.name}');
         navigation.goBack();
     }
 
