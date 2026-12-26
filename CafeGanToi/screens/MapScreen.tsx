@@ -14,5 +14,21 @@ export default function MapScreen({ navigation }: MapProps) {
     const { coords, status } = useUserLocation();
     const center = coords ?? FALLBACK;
 
-    return null;
+    return (
+        <View style={styles.container}>
+            <MapView style={StyleSheet.absoluteFill} initialRegion={{ ...center, latitudeDelta: 0.04, longitudeDelta: 0.04 }} showsUserLocation>
+                {CAFES.map((cafe) => (
+                    <Marker key={cafe.id} coordinate={{ latitude: cafe.lat, longitude: cafe.lng }}>
+                        <Callout onPress={() => navigation.navigate('Explore', { screen: 'Detail', params: { cafe } })}>
+                            <View style={{ maxWidth: 180 }}>
+                                <Text style={{ fontWeight: '700' }}>{cafe.name}</Text>
+                                <Text>★ {cafe.rating} · bấm để xem</Text>
+                            </View>
+                        </Callout>
+                    </Marker>
+                ))}
+            </MapView>
+            
+        </View>
+    );
 }
