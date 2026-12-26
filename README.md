@@ -75,7 +75,7 @@ npx expo start
 | **04** | Điều hướng giữa các màn hình *(Stack, Tab, Drawer)* | ✅ Hoàn thành | `bai-04` |
 | **05** | Hiển thị danh sách *(FlatList, Lọc, Tìm kiếm, API)* | ✅ Hoàn thành | `bai-05` |
 | **06** | Hiển thị tiến độ *(Loading, Progress, Stepper)* | ✅ Hoàn thành | `bai-06` |
-| **07** | Định vị và bản đồ *(Location, GPS, Map)* | ⬜ Chưa làm | — |
+| **07** | Định vị và bản đồ *(Location, GPS, Map)* | ✅ Hoàn thành | `bai-07` |
 | **08** | Thu thập đầu vào từ người dùng *(Form, Input, Picker, Switch, Date)* | ⬜ Chưa làm | — |
 | **09** | Màn hình Modal *(Dialog, Xác nhận, Thông báo)* | ⬜ Chưa làm | — |
 | **10** | Cử chỉ người dùng *(Gesture, Vuốt, Chạm & Bài tập lớn)* | ⬜ Chưa làm | — |
