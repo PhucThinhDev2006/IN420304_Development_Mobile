@@ -17,10 +17,13 @@ export default function useUserLocation() {
             try {
                 const { status: permission } = await Location.requestBackgroundPermissionsAsync();
                 if(permission !== 'granted') {
+                    if(alive) {
+                        setStatus('denied');
+                    }
                     const pos = await Location.getCurrentPositionAsync({});
                     if(alive) {
-                        setCoords({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
-                        setStatus('denied');
+                        setCoords({ latitude: pos.coords.latitude, longitude: pos.coords.longitude })
+                        setStatus('granted');
                     }
                     return;
                 } 
