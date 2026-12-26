@@ -14,6 +14,10 @@ export interface Cafe {
     ratingCounts: number[];
 }
 
+export interface CafeWithDistance extends Cafe {
+    km?: number|null;
+}
+
 export type RootStackParamList = {
     Home: undefined;
     Detail: { cafe: Cafe };
