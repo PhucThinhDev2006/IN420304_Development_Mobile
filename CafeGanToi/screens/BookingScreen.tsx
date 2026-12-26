@@ -1,5 +1,7 @@
 import { 
+    KeyboardAvoidingView,
     Platform,
+    Pressable,
     ScrollView,
     StyleSheet,
     Switch,
@@ -72,48 +74,53 @@ export default function BookingScreen({ route, navigation }: BookingProps) {
     }
 
     return (
-        <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
-            <Text style={styles.title}>Đặt bàn tại {cafe.name}</Text>
-            <Field label="Họ tên">
-                <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Nguyễn Văn A"/>
-            </Field>
-            <Field label="Số điện thoại">
-                <TextInput style={styles.input} value={phone} onChangeText={setPhone} placeholder="09xxxxxxxx" keyboardType="phone-pad" maxLength={10}/>
-            </Field>
-            <Field label="Số người">
-                <View style={styles.row}>
-                    {GUESTS.map((g) => (
-                        <Chip key={g} label={`${g}`} active={guests === g} onPress={() => setGuests(g)}/>
-                    ))}
+        <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior={Platform.OS === 'ios' ? 'padding': undefined} keyboardVerticalOffset={90}>
+            <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
+                <Text style={styles.title}>Đặt bàn tại {cafe.name}</Text>
+                <Field label="Họ tên"error={shown.name} >
+                    <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Nguyễn Văn A"/>
+                </Field>
+                <Field label="Số điện thoại" error={shown.phone}>
+                    <TextInput style={styles.input} value={phone} onChangeText={setPhone} placeholder="09xxxxxxxx" keyboardType="phone-pad" maxLength={10}/>
+                </Field>
+                <Field label="Số người">
+                    <View style={styles.row}>
+                        {GUESTS.map((g) => (
+                            <Chip key={g} label={`${g}`} active={guests === g} onPress={() => setGuests(g)}/>
+                        ))}
+                    </View>
+                </Field>
+                <Field label="Ngày giờ" error={shown.when}>
+                    <View style={styles.row}>
+                        <Chip label={when.toLocaleDateString('vi-VN')} onPress={() => setPickerMode('date')}/>
+                        <Chip label={when.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} onPress={() => setPickerMode('time')}/>
+                    </View>
+                </Field>
+                {pickerMode && (
+                    <DateTimePicker value={when} mode={pickerMode} onChange={(event, picked) => {
+                        if (Platform.OS === 'android'){
+                            setPickerMode(null);
+                        } 
+                        if (picked) {
+                            setWhen(picked);
+                        }
+                    }}/>
+                )}
+                {pickerMode && Platform.OS === 'ios' && (
+                    <Chip label="Xong" active onPress={() => setPickerMode(null)}/>
+                )}
+                <Field label="Ghi chú">
+                    <TextInput style={[styles.input, { height: 90, textAlignVertical: 'top' }]} value={note} onChangeText={setNote} placeholder="Ví dụ: Cần ổ cắm, chỗ yên tĩnh" multiline/>
+                </Field>
+                <View style={styles.switchRow}>
+                    <Text style={styles.label}>Nhắc lịch trước 30 phút</Text>
+                    <Switch value={remind} onValueChange={setRemind}/>
                 </View>
-            </Field>
-            <Field label="Ngày giờ">
-                <View style={styles.row}>
-                    <Chip label={when.toLocaleDateString('vi-VN')} onPress={() => setPickerMode('date')}/>
-                    <Chip label={when.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} onPress={() => setPickerMode('time')}/>
-                </View>
-            </Field>
-            {pickerMode && (
-                <DateTimePicker value={when} mode={pickerMode} onChange={(event, picked) => {
-                    if (Platform.OS === 'android'){
-                        setPickerMode(null);
-                    } 
-                    if (picked) {
-                        setWhen(picked);
-                    }
-                }}/>
-            )}
-            {pickerMode && Platform.OS === 'ios' && (
-                <Chip label="Xong" active onPress={() => setPickerMode(null)}/>
-            )}
-            <Field label="Ghi chú">
-                <TextInput style={[styles.input, { height: 90, textAlignVertical: 'top' }]} value={note} onChangeText={setNote} placeholder="Ví dụ: Cần ổ cắm, chỗ yên tĩnh" multiline/>
-            </Field>
-            <View style={styles.switchRow}>
-                <Text style={styles.label}>Nhắc lịch trước 30 phút</Text>
-                <Switch value={remind} onValueChange={setRemind}/>
-            </View>
-        </ScrollView>
+                <Pressable style={styles.btn} onPress={onSubmit}>
+                    <Text style={styles.btnText}>Đặt bàn</Text>
+                </Pressable>
+            </ScrollView>
+        </KeyboardAvoidingView>
     );
 }
 
@@ -150,5 +157,16 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center'
+    },
+    btn: {
+        padding: space.md,
+        borderRadius: radius.card,
+        backgroundColor: colors.brand,
+        alignItems: 'center'
+    },
+    btnText: {
+        color: '#fff',
+        fontSize: 16,
+        fontWeight: '600'
     },
 });
