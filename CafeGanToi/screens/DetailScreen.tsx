@@ -1,5 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import RatingChart from '../components/RatingChart';
 import { useFavorites } from '../context/FavoritesContext';
 import { colors, radius, space} from '../theme';
 import type { RootStackParamList } from '../types';
@@ -24,6 +25,8 @@ export default function DetailScreen({ route, navigation }: DetailProps) {
                     </View>
                 ))}
             </View>
+            <Text style={styles.section}>Đánh giá</Text>
+            <RatingChart counts={cafe.ratingCounts} />
             <Pressable style={styles.btn} onPress={() => navigation.navigate('Booking', { cafe })}>
                 <Text style={styles.btnText}>Đặt bàn</Text>
             </Pressable>
@@ -93,5 +96,11 @@ const styles = StyleSheet.create({
     },
     btnGhostText: {
         color: colors.brand
+    },
+    section: { 
+        fontSize: 18, 
+        fontWeight: '700', 
+        color: colors.ink, 
+        marginTop: space.md 
     },
 });
