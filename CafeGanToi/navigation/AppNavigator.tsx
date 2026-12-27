@@ -1,4 +1,4 @@
-import { Text } from "react-native";
+import { Ionicons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import BookingScreen from "../screens/BookingScreen";
@@ -22,18 +22,19 @@ function ExploreStack() {
     );
 }
 
-const icon = (emoji: string) => () => <Text style={{ fontSize: 20 }}>{emoji}</Text>;
+type IconName =  keyof typeof Ionicons.glyphMap;
+const icon = (name: IconName) => ({ color, size }: { color: string; size: number }) => <Ionicons name={name} size={size} color={color} />;
 
 export default function AppNavigator() {
     return (
         <Tab.Navigator>
-            <Tab.Screen name="Explore" component={ExploreStack} options={{ title: 'Khám phá', headerShown: false, tabBarIcon: icon('🧭')}}
+            <Tab.Screen name="Explore" component={ExploreStack} options={{ title: 'Khám phá', headerShown: false, tabBarIcon: icon('compass-outline')}}
             />
-            <Tab.Screen name="Map" component={MapScreen} options={{ title: 'Bản đồ', headerShown: false, tabBarIcon: icon('📍')}}
+            <Tab.Screen name="Map" component={MapScreen} options={{ title: 'Bản đồ', headerShown: false, tabBarIcon: icon('map-outline')}}
             />
-            <Tab.Screen name="Favorites" component={FavoritesScreen} options={{ title: 'Yêu thích', tabBarIcon: icon('♥') }}
+            <Tab.Screen name="Favorites" component={FavoritesScreen} options={{ title: 'Yêu thích', tabBarIcon: icon('heart-outline') }}
             />
-            <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Tôi', tabBarIcon: icon('👤') }}
+            <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Tôi', tabBarIcon: icon('person-outline') }}
             />
         </Tab.Navigator>
     );
