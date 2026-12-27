@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View} from "react-native";
 import { StyleProp, ViewStyle } from "react-native";
-import type { Cafe } from '../types';
+import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, space } from "../theme";
 import type { CafeWithDistance } from "../types";
 
@@ -9,13 +9,13 @@ interface CafeCardProps {
     liked: boolean;
     onToggleLike: () => void;
     onPress: () => void;
-    onLongPress: () => void;
+    onLongPress?: () => void;
     style?: StyleProp<ViewStyle>;
 }
 
 export default function CafeCard({ cafe, liked, onToggleLike, onPress, onLongPress, style }: CafeCardProps) {
     return (
-        <Pressable onPress={onPress} onLongPress={onLongPress} style={[styles.card, style]}>
+        <Pressable onPress={onPress} onLongPress={onLongPress} style={({ pressed }) => [styles.card, style, pressed && styles.pressed]}>
             <View style={styles.avatar}>
                 <Text style={styles.avatarText}>{cafe.name[0]}</Text>
             </View>
@@ -30,7 +30,7 @@ export default function CafeCard({ cafe, liked, onToggleLike, onPress, onLongPre
                 </View>
             </View>
             <Pressable onPress={onToggleLike} hitSlop={12}>
-                <Text style={[styles.heart, !liked && styles.heartOff]}>{liked ? '♥' : '♡'}</Text>
+                <Ionicons name={liked ? 'heart' : 'heart-outline'} size={28} color={liked ? colors.accent : colors.mute}/>
             </Pressable>
         </Pressable>
     );
@@ -83,15 +83,8 @@ const styles = StyleSheet.create({
         fontWeight: '600', 
         fontSize: 13 
     },
-    rating: {
-        marginTop: 6,
-        color: '#b45309',
+    pressed: { 
+        opacity: 0.7, 
+        transform: [{ scale: 0.98 }] 
     },
-    heart: {
-        fontSize: 28,
-        color: colors.accent,
-    },
-    heartOff: {
-        color: colors.mute,
-    }
 });
