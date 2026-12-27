@@ -1,6 +1,7 @@
 import { Alert, Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import CafeCard from "../components/CafeCard";
+import SwipeRow from "../components/SwipeRow";
 import { CAFES } from "../data/cafes";
 import { useFavorites } from "../context/FavoritesContext";
 import { colors, space } from "../theme";
@@ -29,6 +30,17 @@ export default function FavoritesScreen({ navigation }: FavoritesProps) {
                     <Text style={styles.clear}>Xóa tất cả</Text>
                 </Pressable>
             )}
+            {favorites.length > 0 && <Text style={styles.hint}>Vuốt sang trái để xóa</Text>}
+            {favorites.map((cafe) => (
+                <SwipeRow key={cafe.id} onDelete={() => toggle(cafe.id)}>
+                    <CafeCard
+                        cafe={cafe}
+                        liked
+                        onToggleLike={() => toggle(cafe.id)}
+                        onPress={() => navigation.navigate('Explore', { screen: 'Detail', params: { cafe } })}
+                    />
+                </SwipeRow>
+            ))}
         </ScrollView>
     );
 }
@@ -44,5 +56,9 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-end', 
         color: colors.accent, 
         fontWeight: '600' 
+    },
+    hint: { 
+        color: colors.mute, 
+        fontSize: 13 
     },
 });

@@ -9,7 +9,7 @@ interface CafeCardProps {
     liked: boolean;
     onToggleLike: () => void;
     onPress: () => void;
-    onLongPress: () => void;
+    onLongPress?: () => void;
     style?: StyleProp<ViewStyle>;
 }
 
